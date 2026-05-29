@@ -16,3 +16,7 @@ yarn-error.log
 /.gradle-home
 /.npm-cache
 /.android-home
+
+# Firebase credentials
+storage/firebase/service-account.json
+storage/firebase/*.json
