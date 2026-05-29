@@ -1,0 +1,88 @@
+name: 🚀 Deploy Website
+on:
+    push:
+        branches: [main]
+        paths:
+            - 'app/**'
+            - 'resources/**'
+            - 'routes/**'
+            - 'public/**'
+            - 'config/**'
+            - 'database/**'
+            - 'composer.json'
+            - 'composer.lock'
+            - 'package-lock.json'
+            - 'vite.config.js'
+            - '.github/workflows/main.yml'
+
+    workflow_dispatch:
+
+env:
+    FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    web-deploy:
+        name: 🎉 Deploy
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - name: 📂 Checkout code
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: 🟢 Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: 'npm'
+
+            - name: 📦 Install dependencies
+              run: npm ci
+
+            - name: 🏗️ Build assets
+              run: npm run build
+
+            - name: 🚀 Sync via FTP
+              uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+              with:
+                  server: ${{ secrets.FTP_SERVER }}
+                  username: ${{ secrets.FTP_USERNAME }}
+                  password: ${{ secrets.FTP_PASSWORD }}
+                  server-dir: ./
+                  exclude: |
+                      **/.git*
+                      **/.git*/**
+                      **/tests/**
+                      **/.env*
+                      **/node_modules/**
+                      **/vendor/**
+                      **/storage/logs/**
+                      **/storage/framework/cache/**
+                      **/storage/framework/sessions/**
+                      **/storage/framework/views/**
+                      **/database/*.sqlite
+                      composer.json
+                      composer.lock
+                      package.json
+                      package-lock.json
+                      vite.config.js
+                      README.md
+                      *.md
+                      **/.antigravity/**
+                      **/android/**
+                      **/mobile/**
+                      **/successmandiri-Update/**
+                      **/capacitor_backup/**
+                      **/.android-home/**
+                      **/.gradle-home/**
+                      **/.npm-cache/**
+                      **/scratch/**
+                      load-test.js
+                      phpunit.xml
+                      .editorconfig
+                      .gitattributes
+                      .github/**
