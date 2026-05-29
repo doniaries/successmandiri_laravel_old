@@ -39,7 +39,7 @@ class TransaksiOperasionalResource extends Resource
         return [
             'index' => Pages\ListTransaksiOperasionals::route('/'),
             'create' => Pages\CreateTransaksiOperasional::route('/create'),
-            'view' => Pages\ViewTransaksiOperasional::route('/{record}'),
+            // 'view' => Pages\ViewTransaksiOperasional::route('/{record}'),
             'edit' => Pages\EditTransaksiOperasional::route('/{record}/edit'),
         ];
     }
