@@ -20,3 +20,4 @@ yarn-error.log
 # Firebase credentials
 storage/firebase/service-account.json
 storage/firebase/*.json
+storage/app/firebase/*.json
